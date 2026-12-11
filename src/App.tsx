@@ -1,3 +1,11 @@
+import { analyzeMessage } from './analysis/analyzeMessage'
+
+console.log(
+  analyzeMessage(
+    'ACİL! Hesabınız kapatılacak. Hemen şifrenizi girin, tebrikler hediye kazandınız.',
+  ),
+)
+
 function App() {
   return (
     <div className="app">
