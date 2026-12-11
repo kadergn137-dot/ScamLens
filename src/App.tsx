@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { analyzeMessage } from './analysis/analyzeMessage'
 import type { AnalysisResult } from './analysis/types'
+import Advice from './components/Advice'
 import MessageInput from './components/MessageInput'
+import RiskGauge from './components/RiskGauge'
+import SignalList from './components/SignalList'
 import { SAMPLE_MESSAGES } from './data/sampleMessages'
 
 function App() {
@@ -65,25 +68,10 @@ function App() {
               düğmesine basın.
             </p>
           ) : (
-            <div className="result-simple">
-              <p className="score-text">{result.score} / 100</p>
-
-              {result.signals.length === 0 ? (
-                <p className="placeholder">
-                  Bu kurallarla hiçbir işaret bulunamadı. Bu, mesajın güvenli
-                  olduğu anlamına gelmez.
-                </p>
-              ) : (
-                <ul className="signal-simple">
-                  {result.signals.map((s) => (
-                    <li key={s.ruleId}>
-                      <strong>{s.title}</strong> (+{s.weight})
-                      <br />
-                      Bulunan: {s.matches.join(', ')}
-                    </li>
-                  ))}
-                </ul>
-              )}
+            <div className="result">
+              <RiskGauge score={result.score} />
+              <SignalList signals={result.signals} />
+              <Advice />
             </div>
           )}
         </section>

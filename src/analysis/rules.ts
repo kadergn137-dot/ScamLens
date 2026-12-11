@@ -9,7 +9,8 @@ export interface Rule {
 }
 
 // Not: Kalıplar küçük harfle yazılır. Metin de küçültülerek aranır.
-// "i" bayrağı kullanmıyoruz çünkü Türkçe i/ı sorununu kendimiz çözüyoruz.
+// "\w" Türkçe harfleri (ı, ş, ç, ğ, ö, ü) tanımaz. Bu yüzden kelime
+// devamı için [a-zçğıöşü] kullanıyoruz.
 export const RULES: Rule[] = [
   {
     id: 'urgency',
@@ -29,9 +30,9 @@ export const RULES: Rule[] = [
     title: 'Hesap kapatma / engelleme tehdidi',
     weight: 25,
     patterns: [
-      /hesab(ınız|iniz|ın)\s+(kapat|askıya|engel|dondur|bloke)\w*/g,
-      /(kapatıl|askıya\s+alın|engellen|dondurul|bloke\s+edil)\w*/g,
-      /erişim(iniz)?\s+(kısıtlan|engellen)\w*/g,
+      /hesab(ınız|iniz|ın)\s+(kapat|askıya|engel|dondur|bloke)[a-zçğıöşü]*/g,
+      /(kapatıl|askıya\s+alın|engellen|dondurul|bloke\s+edil)[a-zçğıöşü]*/g,
+      /erişim(iniz)?\s+(kısıtlan|engellen)[a-zçğıöşü]*/g,
     ],
   },
   {
@@ -44,7 +45,7 @@ export const RULES: Rule[] = [
       /hediye/g,
       /çekiliş/g,
       /ödül(ünüz)?/g,
-      /ücretsiz\s+\w+/g,
+      /ücretsiz\s+[a-zçğıöşü]+/g,
     ],
   },
   {
@@ -53,7 +54,7 @@ export const RULES: Rule[] = [
     weight: 30,
     patterns: [
       /şifre(nizi|niz)?/g,
-      /kart\s+(bilgi|numara)\w*/g,
+      /kart\s+(bilgi|numara)[a-zçğıöşü]*/g,
       /cvv/g,
       /tc\s*kimlik/g,
       /doğrulama\s+kodu(nuzu)?/g,

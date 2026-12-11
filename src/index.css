@@ -170,3 +170,146 @@ body {
 .signal-simple li {
   margin-bottom: 12px;
 }
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Puan çubuğu */
+.gauge-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.gauge-score {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.gauge-max {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.gauge-level {
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: none;
+}
+
+.gauge-track {
+  height: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.gauge-fill.level-none { background: var(--text-muted); }
+.gauge-fill.level-low { background: #d4b13a; }
+.gauge-fill.level-mid { background: #e8872b; }
+.gauge-fill.level-high { background: #e5534b; }
+
+.gauge-level.level-none { color: var(--text-muted); }
+.gauge-level.level-low { color: #d4b13a; }
+.gauge-level.level-mid { color: #e8872b; }
+.gauge-level.level-high { color: #e5534b; }
+
+/* İşaret kartları */
+.signal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.signal-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.signal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.signal-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.signal-weight {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.signal-label {
+  margin: 10px 0 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 2px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+/* Öneriler */
+.advice {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+}
+
+.advice-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.advice-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.advice-list li {
+  margin-bottom: 6px;
+}
+
+.advice-note {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
